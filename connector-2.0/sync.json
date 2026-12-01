@@ -1,0 +1,614 @@
+{
+  "mappings": [
+    {
+      "name": "customer_entitlementsaccelerator",
+      "source": "managed/customer",
+      "target": "system/entitlementsaccelerator/customer",
+      "enableSync": true,
+      "taskThreads": 4,
+      "correlationQuery": {
+        "type": "text/javascript",
+        "source": "var v = String(source.customerNumber).replace(/\\\\/g, '\\\\\\\\').replace(/\"/g, '\\\\\"'); var qry = { '_queryFilter': '__NAME__ eq \"' + v + '\"' }; qry;"
+      },
+      "properties": [
+        {
+          "source": "customerNumber",
+          "target": "__NAME__"
+        },
+        {
+          "source": "customerNumber",
+          "target": "customerNumber",
+          "default": ""
+        },
+        {
+          "source": "givenName",
+          "target": "givenName",
+          "default": ""
+        },
+        {
+          "source": "familyName",
+          "target": "familyName",
+          "default": ""
+        },
+        {
+          "source": "customerSince",
+          "target": "customerSince",
+          "default": ""
+        },
+        {
+          "source": "email",
+          "target": "email",
+          "default": ""
+        },
+        {
+          "source": "mobile",
+          "target": "mobile",
+          "default": ""
+        },
+        {
+          "source": "addressLine",
+          "target": "addressLine",
+          "default": ""
+        },
+        {
+          "source": "suburb",
+          "target": "suburb",
+          "default": ""
+        },
+        {
+          "source": "state",
+          "target": "state",
+          "default": ""
+        },
+        {
+          "source": "postcode",
+          "target": "postcode",
+          "default": ""
+        },
+        {
+          "source": "dateOfBirth",
+          "target": "dateOfBirth",
+          "default": ""
+        },
+        {
+          "source": "licenceNumber",
+          "target": "licenceNumber",
+          "default": ""
+        },
+        {
+          "source": "licenceState",
+          "target": "licenceState",
+          "default": ""
+        },
+        {
+          "source": "bankAccountName",
+          "target": "bankAccountName",
+          "default": ""
+        },
+        {
+          "source": "bankAccountLast4",
+          "target": "bankAccountLast4",
+          "default": ""
+        },
+        {
+          "source": "",
+          "target": "directArchetypes",
+          "transform": {
+            "type": "text/javascript",
+            "source": "[]"
+          }
+        },
+        {
+          "source": "",
+          "target": "entityRelationships",
+          "transform": {
+            "type": "text/javascript",
+            "source": "var lib = require('lib/entitlementsAcceleratorPayload'); lib.buildRelationships('managed/customer', source._id, { ids: { 'managed/customer': 'customerNumber', 'managed/policy': 'policyNumber' }, relationships: { policies: ['Has', 'outbound'] } });"
+          }
+        }
+      ],
+      "policies": [
+        {
+          "situation": "CONFIRMED",
+          "action": "UPDATE"
+        },
+        {
+          "situation": "FOUND",
+          "action": "UPDATE"
+        },
+        {
+          "situation": "ABSENT",
+          "action": "CREATE"
+        },
+        {
+          "situation": "AMBIGUOUS",
+          "action": "EXCEPTION"
+        },
+        {
+          "situation": "MISSING",
+          "action": "CREATE"
+        },
+        {
+          "situation": "UNQUALIFIED",
+          "action": "REPORT"
+        },
+        {
+          "situation": "UNASSIGNED",
+          "action": "REPORT"
+        },
+        {
+          "situation": "TARGET_IGNORED",
+          "action": "REPORT"
+        },
+        {
+          "situation": "SOURCE_IGNORED",
+          "action": "REPORT"
+        },
+        {
+          "situation": "SOURCE_MISSING",
+          "action": "DELETE"
+        },
+        {
+          "situation": "FOUND_ALREADY_LINKED",
+          "action": "EXCEPTION"
+        },
+        {
+          "situation": "LINK_ONLY",
+          "action": "EXCEPTION"
+        },
+        {
+          "situation": "ALL_GONE",
+          "action": "IGNORE"
+        }
+      ]
+    },
+    {
+      "name": "policy_entitlementsaccelerator",
+      "source": "managed/policy",
+      "target": "system/entitlementsaccelerator/policy",
+      "enableSync": true,
+      "taskThreads": 4,
+      "correlationQuery": {
+        "type": "text/javascript",
+        "source": "var v = String(source.policyNumber).replace(/\\\\/g, '\\\\\\\\').replace(/\"/g, '\\\\\"'); var qry = { '_queryFilter': '__NAME__ eq \"' + v + '\"' }; qry;"
+      },
+      "properties": [
+        {
+          "source": "policyNumber",
+          "target": "__NAME__"
+        },
+        {
+          "source": "policyNumber",
+          "target": "policyNumber",
+          "default": ""
+        },
+        {
+          "source": "product",
+          "target": "product",
+          "default": ""
+        },
+        {
+          "source": "productName",
+          "target": "productName",
+          "default": ""
+        },
+        {
+          "source": "status",
+          "target": "status",
+          "default": ""
+        },
+        {
+          "source": "periodStart",
+          "target": "periodStart",
+          "default": ""
+        },
+        {
+          "source": "periodEnd",
+          "target": "periodEnd",
+          "default": ""
+        },
+        {
+          "source": "sumInsuredCents",
+          "target": "sumInsuredCents",
+          "default": ""
+        },
+        {
+          "source": "basicExcessCents",
+          "target": "basicExcessCents",
+          "default": ""
+        },
+        {
+          "source": "annualPremiumCents",
+          "target": "annualPremiumCents",
+          "default": ""
+        },
+        {
+          "source": "paymentFrequency",
+          "target": "paymentFrequency",
+          "default": ""
+        },
+        {
+          "source": "nextPaymentDue",
+          "target": "nextPaymentDue",
+          "default": ""
+        },
+        {
+          "source": "nextPaymentCents",
+          "target": "nextPaymentCents",
+          "default": ""
+        },
+        {
+          "source": "paymentMethod",
+          "target": "paymentMethod",
+          "default": ""
+        },
+        {
+          "source": "",
+          "target": "directArchetypes",
+          "transform": {
+            "type": "text/javascript",
+            "source": "[]"
+          }
+        },
+        {
+          "source": "",
+          "target": "entityRelationships",
+          "transform": {
+            "type": "text/javascript",
+            "source": "var lib = require('lib/entitlementsAcceleratorPayload'); lib.buildRelationships('managed/policy', source._id, { ids: { 'managed/policy': 'policyNumber', 'managed/customer': 'customerNumber' }, relationships: { customers: ['Has', 'inbound'] } });"
+          }
+        }
+      ],
+      "policies": [
+        {
+          "situation": "CONFIRMED",
+          "action": "UPDATE"
+        },
+        {
+          "situation": "FOUND",
+          "action": "UPDATE"
+        },
+        {
+          "situation": "ABSENT",
+          "action": "CREATE"
+        },
+        {
+          "situation": "AMBIGUOUS",
+          "action": "EXCEPTION"
+        },
+        {
+          "situation": "MISSING",
+          "action": "CREATE"
+        },
+        {
+          "situation": "UNQUALIFIED",
+          "action": "REPORT"
+        },
+        {
+          "situation": "UNASSIGNED",
+          "action": "REPORT"
+        },
+        {
+          "situation": "TARGET_IGNORED",
+          "action": "REPORT"
+        },
+        {
+          "situation": "SOURCE_IGNORED",
+          "action": "REPORT"
+        },
+        {
+          "situation": "SOURCE_MISSING",
+          "action": "DELETE"
+        },
+        {
+          "situation": "FOUND_ALREADY_LINKED",
+          "action": "EXCEPTION"
+        },
+        {
+          "situation": "LINK_ONLY",
+          "action": "EXCEPTION"
+        },
+        {
+          "situation": "ALL_GONE",
+          "action": "IGNORE"
+        }
+      ]
+    },
+    {
+      "name": "claim_entitlementsaccelerator",
+      "source": "managed/claim",
+      "target": "system/entitlementsaccelerator/claim",
+      "enableSync": true,
+      "taskThreads": 4,
+      "correlationQuery": {
+        "type": "text/javascript",
+        "source": "var v = String(source.claimNumber).replace(/\\\\/g, '\\\\\\\\').replace(/\"/g, '\\\\\"'); var qry = { '_queryFilter': '__NAME__ eq \"' + v + '\"' }; qry;"
+      },
+      "properties": [
+        {
+          "source": "claimNumber",
+          "target": "__NAME__"
+        },
+        {
+          "source": "claimNumber",
+          "target": "claimNumber",
+          "default": ""
+        },
+        {
+          "source": "policyNumber",
+          "target": "policyNumber",
+          "default": ""
+        },
+        {
+          "source": "claimType",
+          "target": "claimType",
+          "default": ""
+        },
+        {
+          "source": "status",
+          "target": "status",
+          "default": ""
+        },
+        {
+          "source": "incidentDate",
+          "target": "incidentDate",
+          "default": ""
+        },
+        {
+          "source": "lodgedOn",
+          "target": "lodgedOn",
+          "default": ""
+        },
+        {
+          "source": "lodgedBy",
+          "target": "lodgedBy",
+          "default": ""
+        },
+        {
+          "source": "incidentSuburb",
+          "target": "incidentSuburb",
+          "default": ""
+        },
+        {
+          "source": "description",
+          "target": "description",
+          "default": ""
+        },
+        {
+          "source": "driver",
+          "target": "driver",
+          "default": ""
+        },
+        {
+          "source": "estimateCents",
+          "target": "estimateCents",
+          "default": ""
+        },
+        {
+          "source": "excessCents",
+          "target": "excessCents",
+          "default": ""
+        },
+        {
+          "source": "settlementCents",
+          "target": "settlementCents",
+          "default": ""
+        },
+        {
+          "source": "settledOn",
+          "target": "settledOn",
+          "default": ""
+        },
+        {
+          "source": "payee",
+          "target": "payee",
+          "default": ""
+        },
+        {
+          "source": "payoutAccountLast4",
+          "target": "payoutAccountLast4",
+          "default": ""
+        },
+        {
+          "source": "",
+          "target": "directArchetypes",
+          "transform": {
+            "type": "text/javascript",
+            "source": "[]"
+          }
+        },
+        {
+          "source": "",
+          "target": "entityRelationships",
+          "transform": {
+            "type": "text/javascript",
+            "source": "[]"
+          }
+        }
+      ],
+      "policies": [
+        {
+          "situation": "CONFIRMED",
+          "action": "UPDATE"
+        },
+        {
+          "situation": "FOUND",
+          "action": "UPDATE"
+        },
+        {
+          "situation": "ABSENT",
+          "action": "CREATE"
+        },
+        {
+          "situation": "AMBIGUOUS",
+          "action": "EXCEPTION"
+        },
+        {
+          "situation": "MISSING",
+          "action": "CREATE"
+        },
+        {
+          "situation": "UNQUALIFIED",
+          "action": "REPORT"
+        },
+        {
+          "situation": "UNASSIGNED",
+          "action": "REPORT"
+        },
+        {
+          "situation": "TARGET_IGNORED",
+          "action": "REPORT"
+        },
+        {
+          "situation": "SOURCE_IGNORED",
+          "action": "REPORT"
+        },
+        {
+          "situation": "SOURCE_MISSING",
+          "action": "DELETE"
+        },
+        {
+          "situation": "FOUND_ALREADY_LINKED",
+          "action": "EXCEPTION"
+        },
+        {
+          "situation": "LINK_ONLY",
+          "action": "EXCEPTION"
+        },
+        {
+          "situation": "ALL_GONE",
+          "action": "IGNORE"
+        }
+      ]
+    },
+    {
+      "name": "Consent_entitlementsaccelerator",
+      "source": "managed/Consent",
+      "target": "system/entitlementsaccelerator/Consent",
+      "enableSync": true,
+      "taskThreads": 4,
+      "correlationQuery": {
+        "type": "text/javascript",
+        "source": "var v = String(source.ID).replace(/\\\\/g, '\\\\\\\\').replace(/\"/g, '\\\\\"'); var qry = { '_queryFilter': '__NAME__ eq \"' + v + '\"' }; qry;"
+      },
+      "properties": [
+        {
+          "source": "ID",
+          "target": "__NAME__"
+        },
+        {
+          "source": "delegatingSubject",
+          "target": "delegatingSubject",
+          "default": ""
+        },
+        {
+          "source": "recipientSubject",
+          "target": "recipientSubject",
+          "default": ""
+        },
+        {
+          "source": "durable",
+          "target": "durable",
+          "default": ""
+        },
+        {
+          "source": "effectiveFrom",
+          "target": "effectiveFrom",
+          "default": ""
+        },
+        {
+          "source": "effectiveTo",
+          "target": "effectiveTo",
+          "default": ""
+        },
+        {
+          "source": "delegatedActions",
+          "target": "delegatedActions"
+        },
+        {
+          "source": "delegatedResources",
+          "target": "delegatedResources"
+        },
+        {
+          "source": "delegatedEnvironments",
+          "target": "delegatedEnvironments"
+        },
+        {
+          "source": "created",
+          "target": "created",
+          "default": ""
+        },
+        {
+          "source": "",
+          "target": "directArchetypes",
+          "transform": {
+            "type": "text/javascript",
+            "source": "[]"
+          }
+        },
+        {
+          "source": "",
+          "target": "entityRelationships",
+          "transform": {
+            "type": "text/javascript",
+            "source": "[]"
+          }
+        }
+      ],
+      "policies": [
+        {
+          "situation": "CONFIRMED",
+          "action": "UPDATE"
+        },
+        {
+          "situation": "FOUND",
+          "action": "UPDATE"
+        },
+        {
+          "situation": "ABSENT",
+          "action": "CREATE"
+        },
+        {
+          "situation": "AMBIGUOUS",
+          "action": "EXCEPTION"
+        },
+        {
+          "situation": "MISSING",
+          "action": "CREATE"
+        },
+        {
+          "situation": "UNQUALIFIED",
+          "action": "REPORT"
+        },
+        {
+          "situation": "UNASSIGNED",
+          "action": "REPORT"
+        },
+        {
+          "situation": "TARGET_IGNORED",
+          "action": "REPORT"
+        },
+        {
+          "situation": "SOURCE_IGNORED",
+          "action": "REPORT"
+        },
+        {
+          "situation": "SOURCE_MISSING",
+          "action": "DELETE"
+        },
+        {
+          "situation": "FOUND_ALREADY_LINKED",
+          "action": "EXCEPTION"
+        },
+        {
+          "situation": "LINK_ONLY",
+          "action": "EXCEPTION"
+        },
+        {
+          "situation": "ALL_GONE",
+          "action": "IGNORE"
+        }
+      ]
+    }
+  ]
+}
