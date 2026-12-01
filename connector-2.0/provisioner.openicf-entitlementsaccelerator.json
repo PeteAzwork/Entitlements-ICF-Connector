@@ -1,0 +1,512 @@
+{
+  "name": "entitlementsaccelerator",
+  "connectorRef": {
+    "bundleName": "org.forgerock.openicf.connectors.scriptedrest-connector",
+    "bundleVersion": "[1.5.20.0,1.6.0.0)",
+    "connectorName": "org.forgerock.openicf.connectors.scriptedrest.ScriptedRESTConnector"
+  },
+  "configurationProperties": {
+    "serviceAddress": "http://host.docker.internal:8080",
+    "username": null,
+    "password": "entitlementsRulez",
+    "defaultAuthMethod": "NONE",
+    "defaultContentType": "application/json",
+    "defaultRequestHeaders": [
+      "Accept: application/json"
+    ],
+    "scriptExtensions": [
+      "groovy"
+    ],
+    "sourceEncoding": "UTF-8",
+    "scriptRoots": [
+      "&{idm.instance.dir}/connectors/entitlementsaccelerator/scripts"
+    ],
+    "classpath": [
+      "&{idm.instance.dir}/connectors/entitlementsaccelerator/lib"
+    ],
+    "customizerScriptFileName": "CustomizerScript.groovy",
+    "testScriptFileName": "TestScript.groovy",
+    "schemaScriptFileName": "SchemaScript.groovy",
+    "searchScriptFileName": "SearchScript.groovy",
+    "createScriptFileName": "CreateScript.groovy",
+    "updateScriptFileName": "UpdateScript.groovy",
+    "deleteScriptFileName": "DeleteScript.groovy",
+    "customConfiguration": null,
+    "customSensitiveConfiguration": null
+  },
+  "systemActions": [],
+  "objectTypes": {
+    "customer": {
+      "$schema": "http://json-schema.org/draft-03/schema",
+      "id": "customer",
+      "type": "object",
+      "nativeType": "subject:Customer",
+      "properties": {
+        "__NAME__": {
+          "type": "string",
+          "nativeName": "__NAME__",
+          "nativeType": "string",
+          "required": true
+        },
+        "customerNumber": {
+          "type": "string",
+          "nativeName": "customerNumber",
+          "nativeType": "string",
+          "required": true
+        },
+        "givenName": {
+          "type": "string",
+          "nativeName": "givenName",
+          "nativeType": "string",
+          "required": true
+        },
+        "familyName": {
+          "type": "string",
+          "nativeName": "familyName",
+          "nativeType": "string",
+          "required": true
+        },
+        "customerSince": {
+          "type": "string",
+          "nativeName": "customerSince",
+          "nativeType": "string"
+        },
+        "email": {
+          "type": "string",
+          "nativeName": "email",
+          "nativeType": "string",
+          "required": true
+        },
+        "mobile": {
+          "type": "string",
+          "nativeName": "mobile",
+          "nativeType": "string"
+        },
+        "addressLine": {
+          "type": "string",
+          "nativeName": "addressLine",
+          "nativeType": "string"
+        },
+        "suburb": {
+          "type": "string",
+          "nativeName": "suburb",
+          "nativeType": "string"
+        },
+        "state": {
+          "type": "string",
+          "nativeName": "state",
+          "nativeType": "string"
+        },
+        "postcode": {
+          "type": "string",
+          "nativeName": "postcode",
+          "nativeType": "string"
+        },
+        "dateOfBirth": {
+          "type": "string",
+          "nativeName": "dateOfBirth",
+          "nativeType": "string"
+        },
+        "licenceNumber": {
+          "type": "string",
+          "nativeName": "licenceNumber",
+          "nativeType": "string"
+        },
+        "licenceState": {
+          "type": "string",
+          "nativeName": "licenceState",
+          "nativeType": "string"
+        },
+        "bankAccountName": {
+          "type": "string",
+          "nativeName": "bankAccountName",
+          "nativeType": "string"
+        },
+        "bankAccountLast4": {
+          "type": "string",
+          "nativeName": "bankAccountLast4",
+          "nativeType": "string"
+        },
+        "directArchetypes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "nativeType": "string"
+          },
+          "nativeName": "directArchetypes",
+          "nativeType": "string",
+          "default": []
+        },
+        "entityRelationships": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "nativeType": "string"
+          },
+          "nativeName": "entityRelationships",
+          "nativeType": "string"
+        },
+        "lastEvaluated": {
+          "type": "string",
+          "nativeName": "lastEvaluated",
+          "nativeType": "string",
+          "flags": [
+            "NOT_CREATABLE",
+            "NOT_UPDATEABLE"
+          ]
+        }
+      }
+    },
+    "policy": {
+      "$schema": "http://json-schema.org/draft-03/schema",
+      "id": "policy",
+      "type": "object",
+      "nativeType": "resource:Policy",
+      "properties": {
+        "__NAME__": {
+          "type": "string",
+          "nativeName": "__NAME__",
+          "nativeType": "string",
+          "required": true
+        },
+        "policyNumber": {
+          "type": "string",
+          "nativeName": "policyNumber",
+          "nativeType": "string",
+          "required": true
+        },
+        "product": {
+          "type": "string",
+          "nativeName": "product",
+          "nativeType": "string"
+        },
+        "productName": {
+          "type": "string",
+          "nativeName": "productName",
+          "nativeType": "string"
+        },
+        "status": {
+          "type": "string",
+          "nativeName": "status",
+          "nativeType": "string"
+        },
+        "periodStart": {
+          "type": "string",
+          "nativeName": "periodStart",
+          "nativeType": "string"
+        },
+        "periodEnd": {
+          "type": "string",
+          "nativeName": "periodEnd",
+          "nativeType": "string"
+        },
+        "sumInsuredCents": {
+          "type": "integer",
+          "nativeName": "sumInsuredCents",
+          "nativeType": "string"
+        },
+        "basicExcessCents": {
+          "type": "integer",
+          "nativeName": "basicExcessCents",
+          "nativeType": "string"
+        },
+        "annualPremiumCents": {
+          "type": "integer",
+          "nativeName": "annualPremiumCents",
+          "nativeType": "string"
+        },
+        "paymentFrequency": {
+          "type": "string",
+          "nativeName": "paymentFrequency",
+          "nativeType": "string"
+        },
+        "nextPaymentDue": {
+          "type": "string",
+          "nativeName": "nextPaymentDue",
+          "nativeType": "string"
+        },
+        "nextPaymentCents": {
+          "type": "integer",
+          "nativeName": "nextPaymentCents",
+          "nativeType": "string"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "nativeName": "paymentMethod",
+          "nativeType": "string"
+        },
+        "directArchetypes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "nativeType": "string"
+          },
+          "nativeName": "directArchetypes",
+          "nativeType": "string",
+          "default": []
+        },
+        "entityRelationships": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "nativeType": "string"
+          },
+          "nativeName": "entityRelationships",
+          "nativeType": "string"
+        },
+        "lastEvaluated": {
+          "type": "string",
+          "nativeName": "lastEvaluated",
+          "nativeType": "string",
+          "flags": [
+            "NOT_CREATABLE",
+            "NOT_UPDATEABLE"
+          ]
+        }
+      }
+    },
+    "claim": {
+      "$schema": "http://json-schema.org/draft-03/schema",
+      "id": "claim",
+      "type": "object",
+      "nativeType": "resource:Claim",
+      "properties": {
+        "__NAME__": {
+          "type": "string",
+          "nativeName": "__NAME__",
+          "nativeType": "string",
+          "required": true
+        },
+        "claimNumber": {
+          "type": "string",
+          "nativeName": "claimNumber",
+          "nativeType": "string",
+          "required": true
+        },
+        "policyNumber": {
+          "type": "string",
+          "nativeName": "policyNumber",
+          "nativeType": "string"
+        },
+        "claimType": {
+          "type": "string",
+          "nativeName": "claimType",
+          "nativeType": "string"
+        },
+        "status": {
+          "type": "string",
+          "nativeName": "status",
+          "nativeType": "string"
+        },
+        "incidentDate": {
+          "type": "string",
+          "nativeName": "incidentDate",
+          "nativeType": "string"
+        },
+        "lodgedOn": {
+          "type": "string",
+          "nativeName": "lodgedOn",
+          "nativeType": "string"
+        },
+        "lodgedBy": {
+          "type": "string",
+          "nativeName": "lodgedBy",
+          "nativeType": "string"
+        },
+        "incidentSuburb": {
+          "type": "string",
+          "nativeName": "incidentSuburb",
+          "nativeType": "string"
+        },
+        "description": {
+          "type": "string",
+          "nativeName": "description",
+          "nativeType": "string"
+        },
+        "driver": {
+          "type": "string",
+          "nativeName": "driver",
+          "nativeType": "string"
+        },
+        "estimateCents": {
+          "type": "integer",
+          "nativeName": "estimateCents",
+          "nativeType": "string"
+        },
+        "excessCents": {
+          "type": "integer",
+          "nativeName": "excessCents",
+          "nativeType": "string"
+        },
+        "settlementCents": {
+          "type": "integer",
+          "nativeName": "settlementCents",
+          "nativeType": "string"
+        },
+        "settledOn": {
+          "type": "string",
+          "nativeName": "settledOn",
+          "nativeType": "string"
+        },
+        "payee": {
+          "type": "string",
+          "nativeName": "payee",
+          "nativeType": "string"
+        },
+        "payoutAccountLast4": {
+          "type": "string",
+          "nativeName": "payoutAccountLast4",
+          "nativeType": "string"
+        },
+        "directArchetypes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "nativeType": "string"
+          },
+          "nativeName": "directArchetypes",
+          "nativeType": "string",
+          "default": []
+        },
+        "entityRelationships": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "nativeType": "string"
+          },
+          "nativeName": "entityRelationships",
+          "nativeType": "string"
+        },
+        "lastEvaluated": {
+          "type": "string",
+          "nativeName": "lastEvaluated",
+          "nativeType": "string",
+          "flags": [
+            "NOT_CREATABLE",
+            "NOT_UPDATEABLE"
+          ]
+        }
+      }
+    },
+    "Consent": {
+      "$schema": "http://json-schema.org/draft-03/schema",
+      "id": "Consent",
+      "type": "object",
+      "nativeType": "resource:Consent",
+      "properties": {
+        "__NAME__": {
+          "type": "string",
+          "nativeName": "__NAME__",
+          "nativeType": "string",
+          "required": true
+        },
+        "delegatingSubject": {
+          "type": "string",
+          "nativeName": "delegatingSubject",
+          "nativeType": "string",
+          "required": true
+        },
+        "recipientSubject": {
+          "type": "string",
+          "nativeName": "recipientSubject",
+          "nativeType": "string",
+          "required": true
+        },
+        "durable": {
+          "type": "boolean",
+          "nativeName": "durable",
+          "nativeType": "string",
+          "required": true
+        },
+        "effectiveFrom": {
+          "type": "string",
+          "nativeName": "effectiveFrom",
+          "nativeType": "string"
+        },
+        "effectiveTo": {
+          "type": "string",
+          "nativeName": "effectiveTo",
+          "nativeType": "string"
+        },
+        "delegatedActions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "nativeType": "string"
+          },
+          "nativeName": "delegatedActions",
+          "nativeType": "string",
+          "required": true
+        },
+        "delegatedResources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "nativeType": "string"
+          },
+          "nativeName": "delegatedResources",
+          "nativeType": "string",
+          "required": true
+        },
+        "delegatedEnvironments": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "nativeType": "string"
+          },
+          "nativeName": "delegatedEnvironments",
+          "nativeType": "string",
+          "required": true
+        },
+        "created": {
+          "type": "string",
+          "nativeName": "created",
+          "nativeType": "string"
+        },
+        "directArchetypes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "nativeType": "string"
+          },
+          "nativeName": "directArchetypes",
+          "nativeType": "string",
+          "default": []
+        },
+        "entityRelationships": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "nativeType": "string"
+          },
+          "nativeName": "entityRelationships",
+          "nativeType": "string"
+        },
+        "lastEvaluated": {
+          "type": "string",
+          "nativeName": "lastEvaluated",
+          "nativeType": "string",
+          "flags": [
+            "NOT_CREATABLE",
+            "NOT_UPDATEABLE"
+          ]
+        }
+      }
+    }
+  },
+  "operationTimeout": {
+    "CREATE": -1,
+    "UPDATE": -1,
+    "DELETE": -1,
+    "TEST": -1,
+    "SCRIPT_ON_CONNECTOR": -1,
+    "SCRIPT_ON_RESOURCE": -1,
+    "GET": -1,
+    "RESOLVEUSERNAME": -1,
+    "AUTHENTICATE": -1,
+    "SEARCH": -1,
+    "VALIDATE": -1,
+    "SYNC": -1,
+    "SCHEMA": -1
+  }
+}

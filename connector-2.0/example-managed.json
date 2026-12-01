@@ -1,0 +1,809 @@
+{
+    "_id": "managed",
+    "objects": [
+        {
+            "icon": "fa-key",
+            "iconClass": "fa fa-database",
+            "name": "Consent",
+            "onCreate": {
+                "file": "script/upsertConsent.js",
+                "globals": {},
+                "type": "text/javascript"
+            },
+            "onUpdate": {
+                "file": "script/upsertConsent.js",
+                "globals": {},
+                "type": "text/javascript"
+            },
+            "queryFields": [
+                "recipientSubjects",
+                "delegatedActions",
+                "delegatedResources",
+                "delegatedEnvironments",
+                "durable"
+            ],
+            "schema": {
+                "$schema": "http://forgerock.org/json-schema#",
+                "description": "Represents a delegated entitlement from one subject to another.",
+                "icon": null,
+                "order": [
+                    "_id",
+                    "ID",
+                    "delegatingSubject",
+                    "recipientSubject",
+                    "durable",
+                    "effectiveFrom",
+                    "effectiveTo",
+                    "delegatedActions",
+                    "delegatedResources",
+                    "delegatedEnvironments",
+                    "created"
+                ],
+                "properties": {
+                    "ID": {
+                        "searchable": false,
+                        "title": "ID",
+                        "type": "string",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "_id": {
+                        "description": "Unique ID of the Consent record",
+                        "format": null,
+                        "isVirtual": false,
+                        "searchable": true,
+                        "title": "ID",
+                        "type": "string",
+                        "userEditable": false,
+                        "viewable": false
+                    },
+                    "created": {
+                        "searchable": false,
+                        "title": "Created",
+                        "type": "string",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "delegatedActions": {
+                        "description": "Actions that are being delegated (e.g. Enquire, Transact, etc.)",
+                        "isVirtual": false,
+                        "items": {
+                            "type": "string"
+                        },
+                        "searchable": true,
+                        "title": "Delegated Actions",
+                        "type": "array",
+                        "userEditable": false,
+                        "viewable": true
+                    },
+                    "delegatedEnvironments": {
+                        "description": null,
+                        "isVirtual": false,
+                        "items": {
+                            "type": "string"
+                        },
+                        "searchable": true,
+                        "title": "Delegated Environments",
+                        "type": "array",
+                        "userEditable": false,
+                        "viewable": true
+                    },
+                    "delegatedResources": {
+                        "description": "Resources over which the actions are delegated (can be specific IDs or wildcards like *)",
+                        "isVirtual": false,
+                        "items": {
+                            "type": "string"
+                        },
+                        "searchable": true,
+                        "title": "Delegated Resources",
+                        "type": "array",
+                        "userEditable": false,
+                        "viewable": true
+                    },
+                    "delegatingSubject": {
+                        "searchable": false,
+                        "title": "Delegant",
+                        "type": "string",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "durable": {
+                        "default": true,
+                        "description": "If true, the delegation persists beyond a single session or transient context",
+                        "title": "Durable",
+                        "type": "boolean"
+                    },
+                    "effectiveFrom": {
+                        "searchable": false,
+                        "title": "Effective From",
+                        "type": "string",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "effectiveTo": {
+                        "searchable": false,
+                        "title": "Effective To",
+                        "type": "string",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "recipientSubject": {
+                        "searchable": false,
+                        "title": "Recipient",
+                        "type": "string",
+                        "userEditable": true,
+                        "viewable": true
+                    }
+                },
+                "required": [
+                    "delegatingSubject",
+                    "recipientSubject",
+                    "durable",
+                    "delegatedActions",
+                    "delegatedResources",
+                    "delegatedEnvironments"
+                ],
+                "title": null,
+                "type": "object"
+            },
+            "type": "Managed Object"
+        },
+        {
+            "name": "customer",
+            "schema": {
+                "$schema": "http://forgerock.org/json-schema#",
+                "description": "Insurance customer. Property groups: Name, Contact, Identity, Payment.",
+                "order": [
+                    "_id",
+                    "customerNumber",
+                    "givenName",
+                    "familyName",
+                    "customerSince",
+                    "email",
+                    "mobile",
+                    "addressLine",
+                    "suburb",
+                    "state",
+                    "postcode",
+                    "dateOfBirth",
+                    "licenceNumber",
+                    "licenceState",
+                    "bankAccountName",
+                    "bankAccountLast4",
+                    "policies"
+                ],
+                "properties": {
+                    "_id": {
+                        "description": "Generated unique ID",
+                        "searchable": true,
+                        "title": "ID",
+                        "type": "string",
+                        "userEditable": false,
+                        "viewable": false
+                    },
+                    "addressLine": {
+                        "description": "[Contact] Street address line",
+                        "isPersonal": true,
+                        "searchable": false,
+                        "title": "Address Line",
+                        "type": "string",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "bankAccountLast4": {
+                        "description": "[Payment] Last four digits of the bank account only; full number is never stored",
+                        "isPersonal": true,
+                        "pattern": "^[0-9]{4}$",
+                        "searchable": false,
+                        "title": "Bank Account Last 4",
+                        "type": "string",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "bankAccountName": {
+                        "description": "[Payment] Bank account holder name, e.g. A Morgan",
+                        "isPersonal": true,
+                        "searchable": false,
+                        "title": "Bank Account Name",
+                        "type": "string",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "customerNumber": {
+                        "description": "[Name] Business key, e.g. ZC-100482",
+                        "policies": [
+                            {
+                                "policyId": "unique"
+                            }
+                        ],
+                        "searchable": true,
+                        "title": "Customer Number",
+                        "type": "string",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "customerSince": {
+                        "description": "[Name] Date the customer joined, e.g. 2016-08-01",
+                        "format": "date",
+                        "searchable": false,
+                        "title": "Customer Since",
+                        "type": "string",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "dateOfBirth": {
+                        "description": "[Identity] Date of birth, e.g. 1984-03-12",
+                        "format": "date",
+                        "isPersonal": true,
+                        "searchable": false,
+                        "title": "Date of Birth",
+                        "type": "string",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "email": {
+                        "description": "[Contact] Unique email address. Also the identifier the Entitlements Service knows this customer by.",
+                        "isPersonal": true,
+                        "policies": [
+                            {
+                                "policyId": "unique"
+                            },
+                            {
+                                "policyId": "valid-email-address-format"
+                            }
+                        ],
+                        "searchable": true,
+                        "title": "Email",
+                        "type": "string",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "familyName": {
+                        "description": "[Name] Family name, e.g. Morgan",
+                        "isPersonal": true,
+                        "searchable": true,
+                        "title": "Family Name",
+                        "type": "string",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "givenName": {
+                        "description": "[Name] Given name, e.g. Alex",
+                        "isPersonal": true,
+                        "searchable": true,
+                        "title": "Given Name",
+                        "type": "string",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "licenceNumber": {
+                        "description": "[Identity] Driver licence number",
+                        "isPersonal": true,
+                        "searchable": false,
+                        "title": "Licence Number",
+                        "type": "string",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "licenceState": {
+                        "description": "[Identity] State of licence issue",
+                        "isPersonal": true,
+                        "searchable": false,
+                        "title": "Licence State",
+                        "type": "string",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "mobile": {
+                        "description": "[Contact] Mobile phone number",
+                        "isPersonal": true,
+                        "searchable": false,
+                        "title": "Mobile",
+                        "type": "string",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "postcode": {
+                        "description": "[Contact] Postcode, e.g. 3056",
+                        "isPersonal": true,
+                        "searchable": false,
+                        "title": "Postcode",
+                        "type": "string",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "state": {
+                        "description": "[Contact] State, e.g. VIC",
+                        "isPersonal": true,
+                        "searchable": false,
+                        "title": "State",
+                        "type": "string",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "suburb": {
+                        "description": "[Contact] Suburb, e.g. Brunswick",
+                        "isPersonal": true,
+                        "searchable": false,
+                        "title": "Suburb",
+                        "type": "string",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "policies": {
+                        "description": null,
+                        "title": "Policies",
+                        "viewable": true,
+                        "searchable": false,
+                        "userEditable": false,
+                        "returnByDefault": false,
+                        "type": "array",
+                        "items": {
+                            "type": "relationship",
+                            "reverseRelationship": true,
+                            "reversePropertyName": "customers",
+                            "validate": true,
+                            "properties": {
+                                "_ref": {
+                                    "type": "string"
+                                },
+                                "_refProperties": {
+                                    "type": "object",
+                                    "properties": {
+                                        "_id": {
+                                            "type": "string",
+                                            "required": false,
+                                            "propName": "_id"
+                                        }
+                                    }
+                                }
+                            },
+                            "resourceCollection": [
+                                {
+                                    "path": "managed/policy",
+                                    "label": "Policy",
+                                    "query": {
+                                        "queryFilter": "true",
+                                        "fields": [
+                                            "policyNumber"
+                                        ],
+                                        "sortKeys": []
+                                    },
+                                    "notify": true
+                                }
+                            ],
+                            "notifySelf": false,
+                            "id": "urn:jsonschema:org:forgerock:openidm:managed:api:Customer:policies:items"
+                        },
+                        "id": "urn:jsonschema:org:forgerock:openidm:managed:api:Customer:policies"
+                    }
+                },
+                "required": [
+                    "customerNumber",
+                    "givenName",
+                    "familyName",
+                    "email"
+                ],
+                "title": "Customer",
+                "type": "object",
+                "viewable": true
+            }
+        },
+        {
+            "name": "policy",
+            "schema": {
+                "$schema": "http://forgerock.org/json-schema#",
+                "description": "Insurance policy. Property groups: Summary, Cover, Billing. Money in cents.",
+                "order": [
+                    "_id",
+                    "policyNumber",
+                    "product",
+                    "productName",
+                    "status",
+                    "periodStart",
+                    "periodEnd",
+                    "sumInsuredCents",
+                    "basicExcessCents",
+                    "annualPremiumCents",
+                    "paymentFrequency",
+                    "nextPaymentDue",
+                    "nextPaymentCents",
+                    "paymentMethod",
+                    "customers"
+                ],
+                "properties": {
+                    "_id": {
+                        "description": "Generated unique ID",
+                        "searchable": true,
+                        "title": "ID",
+                        "type": "string",
+                        "userEditable": false,
+                        "viewable": false
+                    },
+                    "annualPremiumCents": {
+                        "description": "[Billing] Annual premium in cents",
+                        "searchable": false,
+                        "title": "Annual Premium (cents)",
+                        "type": "integer",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "basicExcessCents": {
+                        "description": "[Cover] Basic excess in cents",
+                        "searchable": false,
+                        "title": "Basic Excess (cents)",
+                        "type": "integer",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "nextPaymentCents": {
+                        "description": "[Billing] Next payment amount in cents",
+                        "searchable": false,
+                        "title": "Next Payment (cents)",
+                        "type": "integer",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "nextPaymentDue": {
+                        "description": "[Billing] Date of next payment, e.g. 2026-12-15",
+                        "format": "date",
+                        "searchable": false,
+                        "title": "Next Payment Due",
+                        "type": "string",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "paymentFrequency": {
+                        "description": "[Billing] One of: monthly, annual",
+                        "policies": [
+                            {
+                                "params": {
+                                    "regexp": "^(monthly|annual)$"
+                                },
+                                "policyId": "regexpMatches"
+                            }
+                        ],
+                        "searchable": false,
+                        "title": "Payment Frequency",
+                        "type": "string",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "paymentMethod": {
+                        "description": "[Billing] e.g. Direct debit, account ending 4821",
+                        "searchable": false,
+                        "title": "Payment Method",
+                        "type": "string",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "periodEnd": {
+                        "description": "[Summary] Cover end date, e.g. 2027-06-30",
+                        "format": "date",
+                        "searchable": false,
+                        "title": "Period End",
+                        "type": "string",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "periodStart": {
+                        "description": "[Summary] Cover start date, e.g. 2026-07-01",
+                        "format": "date",
+                        "searchable": false,
+                        "title": "Period Start",
+                        "type": "string",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "policyNumber": {
+                        "description": "[Summary] Business key, e.g. M-1001",
+                        "policies": [
+                            {
+                                "policyId": "unique"
+                            }
+                        ],
+                        "searchable": true,
+                        "title": "Policy Number",
+                        "type": "string",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "product": {
+                        "description": "[Summary] One of: motor, home",
+                        "enumValuesDoc": null,
+                        "policies": [
+                            {
+                                "params": {
+                                    "regexp": "^(motor|home)$"
+                                },
+                                "policyId": "regexpMatches"
+                            }
+                        ],
+                        "searchable": true,
+                        "title": "Product",
+                        "type": "string",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "productName": {
+                        "description": "[Summary] e.g. Comprehensive Car Insurance",
+                        "searchable": false,
+                        "title": "Product Name",
+                        "type": "string",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "status": {
+                        "description": "[Summary] One of: active, lapsed, cancelled",
+                        "policies": [
+                            {
+                                "params": {
+                                    "regexp": "^(active|lapsed|cancelled)$"
+                                },
+                                "policyId": "regexpMatches"
+                            }
+                        ],
+                        "searchable": true,
+                        "title": "Status",
+                        "type": "string",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "sumInsuredCents": {
+                        "description": "[Cover] Agreed value for motor, building sum insured for home, in cents",
+                        "searchable": false,
+                        "title": "Sum Insured (cents)",
+                        "type": "integer",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "customers": {
+                        "description": "customers",
+                        "title": "customers",
+                        "type": "array",
+                        "viewable": true,
+                        "searchable": false,
+                        "userEditable": false,
+                        "returnByDefault": false,
+                        "notifySelf": false,
+                        "items": {
+                            "reverseRelationship": true,
+                            "reversePropertyName": "policies",
+                            "validate": false,
+                            "properties": {
+                                "_ref": {
+                                    "type": "string"
+                                },
+                                "_refProperties": {
+                                    "type": "object",
+                                    "properties": {
+                                        "_id": {
+                                            "type": "string"
+                                        }
+                                    }
+                                }
+                            },
+                            "resourceCollection": [
+                                {
+                                    "path": "managed/customer",
+                                    "label": "customer",
+                                    "query": {
+                                        "queryFilter": "true",
+                                        "fields": [],
+                                        "sortKeys": []
+                                    },
+                                    "notify": false
+                                }
+                            ],
+                            "type": "relationship",
+                            "id": "urn:jsonschema:org:forgerock:openidm:managed:api:Policy:customers:items"
+                        },
+                        "id": "urn:jsonschema:org:forgerock:openidm:managed:api:Policy:customers"
+                    }
+                },
+                "required": [
+                    "policyNumber"
+                ],
+                "title": "Policy",
+                "type": "object",
+                "viewable": true
+            }
+        },
+        {
+            "name": "claim",
+            "schema": {
+                "$schema": "http://forgerock.org/json-schema#",
+                "description": "Insurance claim. Property groups: Summary, Detail, Settlement. Money in cents. Policy and customer references hold business keys as plain strings.",
+                "order": [
+                    "_id",
+                    "claimNumber",
+                    "policyNumber",
+                    "claimType",
+                    "status",
+                    "incidentDate",
+                    "lodgedOn",
+                    "lodgedBy",
+                    "incidentSuburb",
+                    "description",
+                    "driver",
+                    "estimateCents",
+                    "excessCents",
+                    "settlementCents",
+                    "settledOn",
+                    "payee",
+                    "payoutAccountLast4"
+                ],
+                "properties": {
+                    "_id": {
+                        "description": "Generated unique ID",
+                        "searchable": true,
+                        "title": "ID",
+                        "type": "string",
+                        "userEditable": false,
+                        "viewable": false
+                    },
+                    "claimNumber": {
+                        "description": "[Summary] Business key, e.g. C-3001",
+                        "policies": [
+                            {
+                                "policyId": "unique"
+                            }
+                        ],
+                        "searchable": true,
+                        "title": "Claim Number",
+                        "type": "string",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "claimType": {
+                        "description": "[Summary] One of: collision, windscreen, storm, theft",
+                        "policies": [
+                            {
+                                "params": {
+                                    "regexp": "^(collision|windscreen|storm|theft)$"
+                                },
+                                "policyId": "regexpMatches"
+                            }
+                        ],
+                        "searchable": true,
+                        "title": "Claim Type",
+                        "type": "string",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "description": {
+                        "description": "[Detail] Free-text description of the incident",
+                        "searchable": false,
+                        "title": "Description",
+                        "type": "string",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "driver": {
+                        "description": "[Detail] Reference (plain string) to customer.customerNumber; motor claims only",
+                        "searchable": true,
+                        "title": "Driver",
+                        "type": "string",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "estimateCents": {
+                        "description": "[Settlement] Repair/loss estimate in cents",
+                        "searchable": false,
+                        "title": "Estimate (cents)",
+                        "type": "integer",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "excessCents": {
+                        "description": "[Settlement] Excess applied in cents",
+                        "searchable": false,
+                        "title": "Excess (cents)",
+                        "type": "integer",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "incidentDate": {
+                        "description": "[Summary] Date of incident, e.g. 2026-11-02",
+                        "format": "date",
+                        "searchable": false,
+                        "title": "Incident Date",
+                        "type": "string",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "incidentSuburb": {
+                        "description": "[Detail] Suburb where the incident occurred",
+                        "searchable": false,
+                        "title": "Incident Suburb",
+                        "type": "string",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "lodgedBy": {
+                        "description": "[Summary] Reference (plain string) to customer.customerNumber",
+                        "searchable": true,
+                        "title": "Lodged By",
+                        "type": "string",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "lodgedOn": {
+                        "description": "[Summary] Date claim was lodged, e.g. 2026-11-03",
+                        "format": "date",
+                        "searchable": false,
+                        "title": "Lodged On",
+                        "type": "string",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "payee": {
+                        "description": "[Settlement] Reference (plain string) to customer.customerNumber",
+                        "searchable": true,
+                        "title": "Payee",
+                        "type": "string",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "payoutAccountLast4": {
+                        "description": "[Settlement] Last four digits of payout account only",
+                        "isPersonal": true,
+                        "pattern": "^[0-9]{4}$",
+                        "searchable": false,
+                        "title": "Payout Account Last 4",
+                        "type": "string",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "policyNumber": {
+                        "description": "[Summary] Reference (plain string) to policy.policyNumber, e.g. M-1001",
+                        "searchable": true,
+                        "title": "Policy Number",
+                        "type": "string",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "settledOn": {
+                        "description": "[Settlement] Date settled",
+                        "format": "date",
+                        "searchable": false,
+                        "title": "Settled On",
+                        "type": "string",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "settlementCents": {
+                        "description": "[Settlement] Settled amount in cents",
+                        "searchable": false,
+                        "title": "Settlement (cents)",
+                        "type": "integer",
+                        "userEditable": true,
+                        "viewable": true
+                    },
+                    "status": {
+                        "description": "[Summary] One of: lodged, assessing, approved, paid, declined, closed",
+                        "policies": [
+                            {
+                                "params": {
+                                    "regexp": "^(lodged|assessing|approved|paid|declined|closed)$"
+                                },
+                                "policyId": "regexpMatches"
+                            }
+                        ],
+                        "searchable": true,
+                        "title": "Status",
+                        "type": "string",
+                        "userEditable": true,
+                        "viewable": true
+                    }
+                },
+                "required": [
+                    "claimNumber"
+                ],
+                "title": "Claim",
+                "type": "object",
+                "viewable": true
+            }
+        }
+    ]
+}
